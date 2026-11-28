@@ -289,6 +289,8 @@ int main (int argc, char ** argv) {
             dy = 0;
             dx = 0;
 
+
+
             switch (key) {
                 case 'w':
                 case UP_ARROW:
@@ -451,11 +453,14 @@ int main (int argc, char ** argv) {
                                 player.updatePosition(maze.playerStartX(), maze.playerStartY());
                             }
                         }
-                }
+
+            }
             else if (dx != 0 || dy != 0) {
-                plot.playSound("sounds/wall.wav");
+                    plot.playSound("sounds/wall.wav");
+
+                }
             }
-            }
+
 
 
 
