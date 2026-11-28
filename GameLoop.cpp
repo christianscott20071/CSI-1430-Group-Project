@@ -224,10 +224,10 @@ void drawHUD(SDL_Plotter& p, int coins, int hp){
 
 int main (int argc, char ** argv) {
     bool onTitleScreen = true;
-    int level = 1;
+    int level = 3;
     Maze maze;
     maze.setMaze(level);
-    SDL_Plotter plot(maze.getHeight() * maze.getTileSize() + 50, maze.getWidth() * maze.getTileSize(), false);
+    SDL_Plotter plot(maze.getHeight() * maze.getTileSize() + 50, maze.getWidth() * maze.getTileSize(), true);
     Player player(maze.playerStartX(), maze.playerStartY());
     Enemy enemy(maze.playerStartX(), maze.playerStartY()); //Enemy start pos will be at the start of the maze, enemy will spawn in like a second or two after player. 
     bool isLava = false;
@@ -247,6 +247,10 @@ int main (int argc, char ** argv) {
     int moveEnemy;
     int numCoins = 0;
     int health = 3;
+    int dy;
+    int dx;
+    int safeFrames = 50;
+
     cout << "Maze size:" << maze.getHeight() * maze.getTileSize(), maze.getWidth() * maze.getTileSize();
 
     //Title screen
@@ -261,14 +265,29 @@ int main (int argc, char ** argv) {
             plot.Sleep(30);
         }
 
+    plot.initSound("sounds/Coin.wav");
+    plot.initSound("sounds/hidden.wav");
+    plot.initSound("sounds/hitHurt.wav");
+    plot.initSound("sounds/key.wav");
+    plot.initSound("sounds/lava.wav");
+    plot.initSound("sounds/hiddenLava.wav");
+    plot.initSound("sounds/levelUp.wav");
+    plot.initSound("sounds/mud.wav");
+    plot.initSound("sounds/speed.wav");
+    plot.initSound("sounds/tele.wav");
+    plot.initSound("sounds/Step.wav");
+    plot.initSound("sounds/wall.wav");
+
+
+
     while (!plot.getQuit()) {
         if (plot.kbhit()) {
 
             key = plot.getKey();
             newX = player.getX();
             newY = player.getY();
-            int dy = 0;
-            int dx = 0;
+            dy = 0;
+            dx = 0;
 
             switch (key) {
                 case 'w':
@@ -297,13 +316,19 @@ int main (int argc, char ** argv) {
 
             if (!maze.getTile(newX, newY).getIsWall()) {
                 switch (maze.getTile(newX, newY).getTileState()) {
+                    case 0:
+                        plot.playSound("sounds/Step.wav");
+                    case 1:
+                        break;
                     case 2:
                         //LAVA
+                        plot.playSound("sounds/lava.wav");
                         isLava = true;
                         break;
 
                     case 3:
                         //SPEED
+                        plot.playSound("sounds/speed.wav");
                         if (maze.getTile(newX + dx, newY + dy).getTileState() == 0 || maze.getTile(newX + dx, newY + dy).getTileState() == 3) {
                             newY += dy;
                             newX += dx;
@@ -312,6 +337,7 @@ int main (int argc, char ** argv) {
 
                     case 4:
                         //MUD
+                        plot.playSound("sounds/mud.wav");
                         skip = !skip;
                         if (skip) {
                             newY += -1 * dy;
@@ -321,36 +347,42 @@ int main (int argc, char ** argv) {
 
                     case 5:
                         //TELEPORT_1
+                        plot.playSound("sounds/tele.wav");
                         newX = maze.getTele2X();
                         newY = maze.getTele2Y();
                         break;
 
                     case 6:
                         //TELEPORT_2
+                        plot.playSound("sounds/tele.wav");
                         newX = maze.getTele1X();
                         newY = maze.getTele1Y();
                         break;
 
                     case 7:
                         //TELEPORT_3
+                        plot.playSound("sounds/tele.wav");
                         newX = maze.getTele4X();
                         newY = maze.getTele4Y();
                         break;
 
                     case 8:
                         //TELEPORT_4
+                        plot.playSound("sounds/tele.wav");
                         newX = maze.getTele3X();
                         newY = maze.getTele3Y();
                         break;
 
                     case 9:
                         //HIDDEN_LAVA
+                        plot.playSound("sounds/hiddenLava.wav");
                         hiddenTile = true;
                         isHiddenLava = true;
                         break;
 
                     case 10:
                         //HIDDEN_WALL
+                        plot.playSound("sounds/hidden.wav");
                         hiddenTile = true;
                         isHiddenLava = false;
                         break;
@@ -359,16 +391,16 @@ int main (int argc, char ** argv) {
                         hasKey = true;
                         maze.setTile(Tile(Tile::PATH), newX, newY);
                         maze.setTile(Tile(Tile::PATH), maze.getDoorX(), maze.getDoorY());
-                        //drawMaze.hasKey() = true;
-                        // This wll draw some visual which tells you that you've picked up the key and unlocked the door.
-                        // It will be drawn on top of the screen at the end of the normal draw sequence.
+                        plot.playSound("sounds/key.wav");
                         break;
 
                     case 14:
+                        plot.playSound("sounds/levelUp.wav");
                         level_complete = true;
                         break;
 
                     case 15:
+                        plot.playSound("sounds/Coin.wav");
                         numCoins++;
                         maze.setTile(Tile(Tile::PATH), newX, newY);
                         break;
@@ -420,7 +452,13 @@ int main (int argc, char ** argv) {
                             }
                         }
                 }
+            else if (dx != 0 || dy != 0) {
+                plot.playSound("sounds/wall.wav");
             }
+            }
+
+
+
 
             plot.clear();
 
@@ -430,13 +468,18 @@ int main (int argc, char ** argv) {
         if(moveEnemy%2!=0) updateEnemy(enemy, player, maze);
         drawEnemy(plot, enemy);
         drawHUD(plot, numCoins, health);
-        if(player.getX() == enemy.getX() && player.getY() == enemy.getY()){
+        if (safeFrames > 0) {
+            safeFrames--;
+        }
+        else if(player.getX() == enemy.getX() && player.getY() == enemy.getY()){
+            plot.playSound("sounds/hitHurt.wav");
             health--;
             player.startOver();
+            safeFrames = 50;
         }
         if(health <= 0) plot.setQuit(true);
         plot.update();
-        plot.Sleep(50);
+        plot.Sleep(10);
 
         }
 
