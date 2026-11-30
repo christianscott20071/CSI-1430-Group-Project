@@ -255,7 +255,7 @@ int main (int argc, char ** argv) {
     bool changeTile = false;
     bool skip = false;
     bool hasKey = false;
-    int moveEnemy;
+    int moveEnemy = 0;
     int numCoins = 0;
     int health = 3;
     int dy;
