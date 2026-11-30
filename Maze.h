@@ -52,8 +52,6 @@ private:
     int getKeyY();
     int getDoorX();
     int getDoorY();
-    int getTokenX();
-    int getTokenY();
     void clearMazeMat();
     int getTileSize();
     int getHeight();

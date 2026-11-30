@@ -56,7 +56,7 @@ using namespace std;
         if (inFile.is_open()) {
             while(getline(inFile, line)) {
                 width = 0;
-                // 0=path 1=wall 2=LAVA speed up 3=speed up 4=MUD 5=start 6=finish
+
                 for(int i = 0; i < line.size(); i++) {
                     numTile = line[i];
                     if (numTile == ' ') {continue;}
@@ -107,9 +107,6 @@ int Maze::getKeyX() {return keyX;}
 int Maze::getKeyY() {return keyY;}
 int Maze::getDoorX() {return doorX;}
 int Maze::getDoorY() {return doorY;}
-
-int Maze::getTokenX() {return tokenX;}
-int Maze::getTokenY() {return tokenY;}
 
 void Maze::toLava(int x, int y) {
         mazeMat[x][y] = Tile(Tile::LAVA);
