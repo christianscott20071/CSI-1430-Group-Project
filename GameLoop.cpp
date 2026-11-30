@@ -445,6 +445,10 @@ int main (int argc, char ** argv) {
                             skip = false;
                             enemy.updatePosition(1,1);
                             if (level > 3) {
+                                plot.clear();
+                                drawImage(plot, "YouWin.ppm", 0,0);
+                                plot.update();
+                                plot.Sleep(3000);
                                 plot.setQuit(true);
                             }
 
@@ -483,7 +487,13 @@ int main (int argc, char ** argv) {
             player.startOver();
             safeFrames = 5;
         }
-        if(health <= 0) plot.setQuit(true);
+        if(health <= 0){
+            plot.clear();
+            drawImage(plot, "YouLose.ppm", 0,0);
+            plot.update();
+            plot.Sleep(3000);
+            plot.setQuit(true);
+        }
         plot.update();
         plot.Sleep(10);
 
