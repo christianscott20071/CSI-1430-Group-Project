@@ -439,6 +439,7 @@ int main (int argc, char ** argv) {
 
                         if (level_complete) {
                             health = 3;
+                            safeFrames = 5;
                             level++;
                             changeTile = false;
                             skip = false;
@@ -480,7 +481,7 @@ int main (int argc, char ** argv) {
             plot.playSound("sounds/hitHurt.wav");
             health--;
             player.startOver();
-            safeFrames = 50;
+            safeFrames = 5;
         }
         if(health <= 0) plot.setQuit(true);
         plot.update();
