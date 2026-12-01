@@ -257,22 +257,34 @@ int main (int argc, char ** argv) {
     bool hasKey = false;
     int moveEnemy = 0;
     int numCoins = 0;
+    const int totalCoins = 6;
     int health = 3;
     int dy;
     int dx;
     int safeFrames = 10;
+    bool hardMode = false;
+    char mode;
 
     cout << "Maze size:" << maze.getHeight() * maze.getTileSize(),
     maze.getWidth() * maze.getTileSize();
 
 
-        drawImage(plot, "titleCard_extended.PPM",
+        drawImage(plot, "candyTitleS.PPM",
             0,0);
         plot.update();
 
         while(!plot.getQuit() && onTitleScreen){
             if(plot.kbhit()) {
-                onTitleScreen = false;
+                mode = plot.getKey();
+                if (mode == 'H' || mode == 'h') {
+                    hardMode = true;
+                    health = 1;
+                    onTitleScreen = false;
+                }
+                else if (mode == 'E' || mode == 'e') {
+                    hardMode = false;
+                    onTitleScreen = false;
+                }
             }
             plot.Sleep(30);
         }
@@ -449,20 +461,31 @@ int main (int argc, char ** argv) {
 
 
                         if (level_complete) {
-                            health = 3;
+                            if (!hardMode) {
+                                health = 3;
+                            }
                             safeFrames = 5;
                             level++;
                             changeTile = false;
                             skip = false;
                             enemy.updatePosition(1,1);
                             if (level > 3) {
+                                cout << "Coins collcted" << numCoins << " of " << totalCoins << endl;
                                 plot.clear();
-                                drawImage(plot,
+                                if (numCoins == totalCoins) {
+
+                                    drawImage(plot,
+                                    "YouWinPerfect.ppm"
+                                    , 0,0);
+                                }
+                                else {
+                                    drawImage(plot,
                                     "YouWin.ppm"
                                     , 0,0);
+                                }
                                 plot.playSound("sounds/win.wav");
                                 plot.update();
-                                plot.Sleep(3000);
+                                plot.Sleep(5000);
                                 plot.setQuit(true);
                             }
 
@@ -509,7 +532,7 @@ int main (int argc, char ** argv) {
                 0,0);
             plot.playSound("sounds/lose.wav");
             plot.update();
-            plot.Sleep(3000);
+            plot.Sleep(5000);
             plot.setQuit(true);
         }
         plot.update();
