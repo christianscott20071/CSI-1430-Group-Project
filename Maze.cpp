@@ -25,10 +25,7 @@ using namespace std;
         return width;
     }
 
-    Maze::Maze(){
-        //we will construct a maze obj and read a file into it.
-        //nvm
-    }
+    Maze::Maze(){}
 
     Tile Maze::getTile(int xPos, int yPos){
         return mazeMat[xPos][yPos];

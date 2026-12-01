@@ -148,7 +148,7 @@ void drawMaze(SDL_Plotter& p, Maze m){
                     xTracker, yTracker);
             }
             if(m.getTile(j,i).getTileState() == 2){
-                drawImage(p, "spikeCandy.ppm",
+                drawImage(p, "spike.ppm",
                     xTracker, yTracker);
             }
             if(m.getTile(j,i).getTileState() == 3){
@@ -176,9 +176,8 @@ void drawMaze(SDL_Plotter& p, Maze m){
                     xTracker, yTracker);
             }
             if(m.getTile(j,i).getTileState() == 9){
-                drawImage(p, "hiddenSpikeCandy.ppm",
+                drawImage(p, "hiddenSpike.ppm",
                     xTracker, yTracker);
-                //drawImage(p, "hidden_lava.ppm", xTracker, yTracker);
             }
             if(m.getTile(j,i).getTileState() == 10){
                 drawImage(p, "hiddenWall.ppm",
@@ -242,15 +241,15 @@ int main (int argc, char ** argv) {
         maze.getWidth() * maze.getTileSize(), true);
     Player player(maze.playerStartX(), maze.playerStartY());
     Enemy enemy(maze.playerStartX(), maze.playerStartY());
-    bool isLava = false;
+    bool isSpike = false;
     bool level_complete = false;
     char key;
     int newX = 0;
     int newY = 0;
     int changeX = 0;
     int changeY = 0;
-    bool isHiddenLava = false;
-    bool changeToLava = false;
+    bool isHiddenSpike = false;
+    bool changeToSpike = false;
     bool hiddenTile = false;
     bool changeTile = false;
     bool skip = false;
@@ -264,10 +263,6 @@ int main (int argc, char ** argv) {
     int safeFrames = 10;
     bool hardMode = false;
     char mode;
-
-    cout << "Maze size:" << maze.getHeight() * maze.getTileSize(),
-    maze.getWidth() * maze.getTileSize();
-
 
         drawImage(plot, "candyTitleS.PPM",
             0,0);
@@ -336,8 +331,8 @@ int main (int argc, char ** argv) {
 
             newY += dy;
             newX += dx;
-            isLava = false;
-            isHiddenLava = false;
+            isSpike = false;
+            isHiddenSpike = false;
             level_complete = false;
 
             if (!maze.getTile(newX, newY).getIsWall()) {
@@ -348,7 +343,7 @@ int main (int argc, char ** argv) {
                         break;
                     case 2:
                         plot.playSound("sounds/lava.wav");
-                        isLava = true;
+                        isSpike = true;
                         break;
 
                     case 3:
@@ -398,13 +393,13 @@ int main (int argc, char ** argv) {
                     case 9:
                         plot.playSound("sounds/hiddenLava.wav");
                         hiddenTile = true;
-                        isHiddenLava = true;
+                        isHiddenSpike = true;
                         break;
 
                     case 10:
                         plot.playSound("sounds/hidden.wav");
                         hiddenTile = true;
-                        isHiddenLava = false;
+                        isHiddenSpike = false;
                         break;
 
                     case 11:
@@ -427,7 +422,7 @@ int main (int argc, char ** argv) {
                         break;
                 }
 
-                        if (isLava) {
+                        if (isSpike) {
                             player.startOver();
                             health--;
                         }
@@ -437,27 +432,27 @@ int main (int argc, char ** argv) {
 
                         if (changeTile && (changeX != player.getX()
                             || changeY != player.getY())) {
-                            if (changeToLava) {
+                            if (changeToSpike) {
                                 maze.setTile(Tile(Tile::LAVA),
                                     changeX, changeY);
                             }
-                            else if (!changeToLava) {
+                            else if (!changeToSpike) {
                                 maze.setTile(Tile(Tile::WALL),
                                     changeX, changeY);
                             }
                             changeTile = false;
-                            changeToLava = false;
+                            changeToSpike = false;
                         }
 
                         if (hiddenTile == true) {
                             changeX = player.getX();
                             changeY = player.getY();
                             changeTile = true;
-                            if (isHiddenLava) changeToLava = true;
-                            else changeToLava = false;
+                            if (isHiddenSpike) changeToSpike = true;
+                            else changeToSpike = false;
                         }
                         hiddenTile = false;
-                        isHiddenLava = false;
+                        isHiddenSpike = false;
 
 
                         if (level_complete) {
