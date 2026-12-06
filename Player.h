@@ -10,10 +10,13 @@ Date Last Modified: 12/06/2026
 
 # pragma once
 #include "Entity.h"
-class Player : public Entity{
-    public:
+
+class Player : public Entity {
+public:
     Player();
+
     Player(int, int);
+
     //Description: This function resets x and y
     //to the start position
     //Return: none

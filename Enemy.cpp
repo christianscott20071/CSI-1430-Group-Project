@@ -10,17 +10,19 @@ Date Last Modified: 12/06/2026
 
 #include "Enemy.h"
 
-    Enemy::Enemy() : Entity(0, 0) {}
+Enemy::Enemy() : Entity(0, 0) {
+}
 
-    Enemy::Enemy(int x, int y){
-        xPos = x;
-        yPos = y;
-        direction = '0';
-    }
+Enemy::Enemy(int x, int y) {
+    xPos = x;
+    yPos = y;
+    direction = '0';
+}
 
-    void Enemy::setDirection(char dir){
-        direction = dir;
-    }
-    char Enemy::getDirection(){
-        return direction;
-    }
+void Enemy::setDirection(char dir) {
+    direction = dir;
+}
+
+char Enemy::getDirection() {
+    return direction;
+}

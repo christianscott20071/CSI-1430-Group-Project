@@ -9,16 +9,16 @@ Date Last Modified: 12/06/2026
 */
 
 #include "Player.h"
-    Player::Player(){
 
-    }
-    Player::Player(int x, int y){
-        xPos = x;
-        yPos = y;
+Player::Player() {
+}
 
-    }
+Player::Player(int x, int y) {
+    xPos = x;
+    yPos = y;
+}
 
-    void Player::startOver(){
-        xPos = 1;
-        yPos = 1;
-    }
+void Player::startOver() {
+    xPos = 1;
+    yPos = 1;
+}

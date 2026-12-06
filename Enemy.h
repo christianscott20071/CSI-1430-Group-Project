@@ -12,17 +12,21 @@ Date Last Modified: 12/06/2026
 #define Enemy_h
 #include "Entity.h"
 
-class Enemy : public Entity{
+class Enemy : public Entity {
 private:
     char direction;
+
 public:
     Enemy();
+
     Enemy(int, int);
+
     //Description: This function sets the direction
     //Return: none
     //Precondition: a char exists
     //Postcondition: the direction is set
     void setDirection(char);
+
     //Description: This function gets the direction
     //Return: char
     //Precondition: none

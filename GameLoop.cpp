@@ -19,7 +19,7 @@ Date Last Modified: 12/06/2026
 #include <vector>
 using namespace std;
 
-struct MoveOption{
+struct MoveOption {
     int x;
     int y;
 };
@@ -29,41 +29,46 @@ struct MoveOption{
 //Return: none
 //Precondition: an enemy, a player, and a maze exist
 //Postcondition: the enemy position is updated
-void updateEnemy(Enemy& enemy, Player player, Maze maze);
+void updateEnemy(Enemy &enemy, Player player, Maze maze);
+
 //Description: This function draws a PPM image
 //Return: none
 //Precondition: a plotter, string, and two integers exist
 //Postcondition: the image is drawn
-void drawImage(SDL_Plotter& p, string filename, int startX, int startY);
+void drawImage(SDL_Plotter &p, string filename, int startX, int startY);
+
 //Description: This function draws the maze
 //Return: none
 //Precondition: a plotter and maze exist
 //Postcondition: the maze is drawn
-void drawMaze(SDL_Plotter& p, Maze m);
+void drawMaze(SDL_Plotter &p, Maze m);
+
 //Description: This function draws the player
 //Return: none
 //Precondition: a plotter and player exist
 //Postcondition: the player is drawn
-void drawPlayer(SDL_Plotter& p, Player& play );
+void drawPlayer(SDL_Plotter &p, Player &play);
+
 //Description: This function draws the enemy
 //Return: none
 //Precondition: a plotter and enemy exist
 //Postcondition: the enemy is drawn
-void drawEnemy(SDL_Plotter& p, Enemy& en);
+void drawEnemy(SDL_Plotter &p, Enemy &en);
+
 //Description: This function draws the hearts
 //and coins
 //Return: none
 //Precondition: a plotter, and two integers exist
 //Postcondition: the HUD is drawn
-void drawHUD(SDL_Plotter& p, int coins, int hp);
+void drawHUD(SDL_Plotter &p, int coins, int hp);
 
-int main (int argc, char ** argv) {
+int main(int argc, char **argv) {
     bool onTitleScreen = true;
     int level = 1;
     Maze maze;
     maze.setMaze(level);
     SDL_Plotter plot(maze.getHeight() * maze.getTileSize() + 50,
-        maze.getWidth() * maze.getTileSize(), true);
+                     maze.getWidth() * maze.getTileSize(), true);
     Player player(maze.playerStartX(), maze.playerStartY());
     Enemy enemy(maze.playerStartX(), maze.playerStartY());
     bool level_complete = false;
@@ -103,29 +108,27 @@ int main (int argc, char ** argv) {
     plot.initSound("sounds/lose.wav");
 
     drawImage(plot, "candyTitleS.PPM",
-            0,0);
+              0, 0);
     plot.update();
 
-    while(!plot.getQuit() && onTitleScreen){
-        if(plot.kbhit()) {
+    while (!plot.getQuit() && onTitleScreen) {
+        if (plot.kbhit()) {
             mode = plot.getKey();
             if (mode == 'H' || mode == 'h') {
                 hardMode = true;
                 health = 1;
                 onTitleScreen = false;
-            }
-            else if (mode == 'E' || mode == 'e') {
+            } else if (mode == 'E' || mode == 'e') {
                 hardMode = false;
                 onTitleScreen = false;
             }
         }
-            plot.Sleep(30);
+        plot.Sleep(30);
     }
 
 
     while (!plot.getQuit()) {
         if (plot.kbhit()) {
-
             key = plot.getKey();
             newX = player.getX();
             newY = player.getY();
@@ -220,7 +223,7 @@ int main (int argc, char ** argv) {
                     case 11:
                         maze.setTile(Tile(Tile::PATH), newX, newY);
                         maze.setTile(Tile(Tile::PATH), maze.getDoorX(),
-                            maze.getDoorY());
+                                     maze.getDoorY());
                         plot.playSound("sounds/key.wav");
                         break;
                     case 14:
@@ -237,15 +240,13 @@ int main (int argc, char ** argv) {
                 player.updatePosition(newX, newY);
 
                 if (changeTile && (changeX != player.getX()
-                || changeY != player.getY())) {
+                                   || changeY != player.getY())) {
                     if (changeToSpike) {
                         maze.setTile(Tile(Tile::LAVA),
-                        changeX, changeY);
-                            }
-
-                    else if (!changeToSpike) {
+                                     changeX, changeY);
+                    } else if (!changeToSpike) {
                         maze.setTile(Tile(Tile::WALL),
-                        changeX, changeY);
+                                     changeX, changeY);
                     }
                     changeTile = false;
                     changeToSpike = false;
@@ -269,60 +270,55 @@ int main (int argc, char ** argv) {
                     level++;
                     changeTile = false;
                     skip = false;
-                    enemy.updatePosition(1,1);
+                    enemy.updatePosition(1, 1);
 
                     if (level > 3) {
                         plot.clear();
                         if (numCoins == totalCoins) {
-                                    drawImage(plot,
-                                    "YouWinPerfect.ppm"
-                                    , 0,0);
-                        }
-                        else {
                             drawImage(plot,
-                            "YouWin.ppm"
-                            , 0,0);
+                                      "YouWinPerfect.ppm"
+                                      , 0, 0);
+                        } else {
+                            drawImage(plot,
+                                      "YouWin.ppm"
+                                      , 0, 0);
                         }
                         plot.playSound("sounds/win.wav");
                         plot.update();
                         plot.setQuit(true);
                         plot.Sleep(3000);
-
-                    }
-                    else {
+                    } else {
                         maze.setMaze(level);
                         player.updateStart(maze.playerStartX(),
-                        maze.playerStartY());
+                                           maze.playerStartY());
                         player.updatePosition(maze.playerStartX(),
-                        maze.playerStartY());
+                                              maze.playerStartY());
                     }
                 }
-            }
-            else if (dx != 0 || dy != 0) {
-                    plot.playSound("sounds/wall.wav");
+            } else if (dx != 0 || dy != 0) {
+                plot.playSound("sounds/wall.wav");
             }
         }
-            plot.clear();
+        plot.clear();
         drawMaze(plot, maze);
         drawPlayer(plot, player);
         moveEnemy++;
-        if(moveEnemy%2!=0) updateEnemy(enemy, player, maze);
+        if (moveEnemy % 2 != 0) updateEnemy(enemy, player, maze);
         drawEnemy(plot, enemy);
         drawHUD(plot, numCoins, health);
         if (safeFrames > 0) {
             safeFrames--;
-        }
-        else if(player.getX() == enemy.getX() && player.getY()
-            == enemy.getY()){
+        } else if (player.getX() == enemy.getX() && player.getY()
+                   == enemy.getY()) {
             plot.playSound("sounds/hitHurt.wav");
             health--;
             player.startOver();
             safeFrames = 20;
         }
-        if(health <= 0){
+        if (health <= 0) {
             plot.clear();
             drawImage(plot, "YouLose.ppm",
-                0,0);
+                      0, 0);
             plot.playSound("sounds/lose.wav");
             plot.update();
             plot.Sleep(3000);
@@ -330,109 +326,107 @@ int main (int argc, char ** argv) {
         }
         plot.update();
         plot.Sleep(10);
-        }
-        return 0;
     }
+    return 0;
+}
 
-void updateEnemy(Enemy& enemy, Player player, Maze maze){
+void updateEnemy(Enemy &enemy, Player player, Maze maze) {
     int distance = INT_MAX;
     MoveOption bestOption;
     vector<MoveOption> options;
 
-    if((enemy.getY()-1 >=0 && enemy.getY() < maze.getHeight())
-        && (enemy.getX()-1 >=0 && enemy.getX() < maze.getWidth())
-    && maze.getTile(enemy.getX(), enemy.getY()-1).getTileState()!=Tile::WALL
-     && enemy.getDirection()!='s'){
-        options.push_back({enemy.getX(), enemy.getY()-1});
+    if ((enemy.getY() - 1 >= 0 && enemy.getY() < maze.getHeight())
+        && (enemy.getX() - 1 >= 0 && enemy.getX() < maze.getWidth())
+        && maze.getTile(enemy.getX(), enemy.getY() - 1).getTileState() != Tile::WALL
+        && enemy.getDirection() != 's') {
+        options.push_back({enemy.getX(), enemy.getY() - 1});
     }
 
-    if((enemy.getX()+1 >=0 && enemy.getX() < maze.getWidth())
-        && (enemy.getY()-1 >=0 && enemy.getY() < maze.getHeight())
-     && maze.getTile(enemy.getX()+1, enemy.getY()).getTileState()!=Tile::WALL
-      && enemy.getDirection()!= 'w'){
-        options.push_back({enemy.getX()+1, enemy.getY()});
+    if ((enemy.getX() + 1 >= 0 && enemy.getX() < maze.getWidth())
+        && (enemy.getY() - 1 >= 0 && enemy.getY() < maze.getHeight())
+        && maze.getTile(enemy.getX() + 1, enemy.getY()).getTileState() != Tile::WALL
+        && enemy.getDirection() != 'w') {
+        options.push_back({enemy.getX() + 1, enemy.getY()});
     }
 
-    if(enemy.getY()+1 >=0 && enemy.getY() < maze.getHeight()
-        && (enemy.getX()-1 >=0 && enemy.getX() < maze.getWidth())
-     && maze.getTile(enemy.getX(), enemy.getY()+1).getTileState()!=Tile::WALL
-      && enemy.getDirection()!='n'){
-        options.push_back({enemy.getX(), enemy.getY()+1});
+    if (enemy.getY() + 1 >= 0 && enemy.getY() < maze.getHeight()
+        && (enemy.getX() - 1 >= 0 && enemy.getX() < maze.getWidth())
+        && maze.getTile(enemy.getX(), enemy.getY() + 1).getTileState() != Tile::WALL
+        && enemy.getDirection() != 'n') {
+        options.push_back({enemy.getX(), enemy.getY() + 1});
     }
 
-    if((enemy.getX()-1 >=0 && enemy.getX() < maze.getWidth())
-        && (enemy.getY()-1 >=0 && enemy.getY() < maze.getHeight())
-     && maze.getTile(enemy.getX()-1, enemy.getY()).getTileState()!=Tile::WALL
-      && enemy.getDirection()!= 'e'){
-        options.push_back({enemy.getX()-1, enemy.getY()});
+    if ((enemy.getX() - 1 >= 0 && enemy.getX() < maze.getWidth())
+        && (enemy.getY() - 1 >= 0 && enemy.getY() < maze.getHeight())
+        && maze.getTile(enemy.getX() - 1, enemy.getY()).getTileState() != Tile::WALL
+        && enemy.getDirection() != 'e') {
+        options.push_back({enemy.getX() - 1, enemy.getY()});
     }
 
-    if(options.empty()) {
-
-            if((enemy.getY()-1 >=0 && enemy.getY() < maze.getHeight())
-        && maze.getTile(enemy.getX(), enemy.getY()-1).getTileState()!=Tile::WALL){
-            options.push_back({enemy.getX(), enemy.getY()-1});
+    if (options.empty()) {
+        if ((enemy.getY() - 1 >= 0 && enemy.getY() < maze.getHeight())
+            && maze.getTile(enemy.getX(), enemy.getY() - 1).getTileState() != Tile::WALL) {
+            options.push_back({enemy.getX(), enemy.getY() - 1});
         }
 
-        if((enemy.getX()+1 >=0 && enemy.getX() < maze.getWidth())
-        && maze.getTile(enemy.getX()+1, enemy.getY()).getTileState()!=Tile::WALL){
-            options.push_back({enemy.getX()+1, enemy.getY()});
+        if ((enemy.getX() + 1 >= 0 && enemy.getX() < maze.getWidth())
+            && maze.getTile(enemy.getX() + 1, enemy.getY()).getTileState() != Tile::WALL) {
+            options.push_back({enemy.getX() + 1, enemy.getY()});
         }
 
-        if((enemy.getY()+1 >=0 && enemy.getY() < maze.getHeight())
-        && maze.getTile(enemy.getX(), enemy.getY()+1).getTileState()!=Tile::WALL){
-            options.push_back({enemy.getX(), enemy.getY()+1});
+        if ((enemy.getY() + 1 >= 0 && enemy.getY() < maze.getHeight())
+            && maze.getTile(enemy.getX(), enemy.getY() + 1).getTileState() != Tile::WALL) {
+            options.push_back({enemy.getX(), enemy.getY() + 1});
         }
 
-        if((enemy.getX()-1 >=0 && enemy.getX() < maze.getWidth())
-        && maze.getTile(enemy.getX()-1, enemy.getY()).getTileState()!=Tile::WALL){
-            options.push_back({enemy.getX()-1, enemy.getY()});
+        if ((enemy.getX() - 1 >= 0 && enemy.getX() < maze.getWidth())
+            && maze.getTile(enemy.getX() - 1, enemy.getY()).getTileState() != Tile::WALL) {
+            options.push_back({enemy.getX() - 1, enemy.getY()});
         }
     }
 
     if (!options.empty()) {
-        if(rand() %100 < 15){
-            bestOption = options[rand() %options.size()];
-        }
-        else {
-            for (int i = 0; i < options.size(); i++){
+        if (rand() % 100 < 15) {
+            bestOption = options[rand() % options.size()];
+        } else {
+            for (int i = 0; i < options.size(); i++) {
                 if (abs((options[i].x - player.getX())) +
-                 abs(options[i].y-player.getY()) < distance){
+                    abs(options[i].y - player.getY()) < distance) {
                     bestOption = options[i];
                     distance = abs((options[i].x - player.getX())) +
-                    abs(options[i].y-player.getY());
-                 }
+                               abs(options[i].y - player.getY());
+                }
             }
         }
 
-        if(bestOption.x > enemy.getX()) enemy.setDirection('e');
-        if(bestOption.x < enemy.getX()) enemy.setDirection('w');
-        if(bestOption.y < enemy.getY()) enemy.setDirection('n');
-        if(bestOption.y > enemy.getY()) enemy.setDirection('s');
+        if (bestOption.x > enemy.getX()) enemy.setDirection('e');
+        if (bestOption.x < enemy.getX()) enemy.setDirection('w');
+        if (bestOption.y < enemy.getY()) enemy.setDirection('n');
+        if (bestOption.y > enemy.getY()) enemy.setDirection('s');
 
         enemy.updatePosition(bestOption.x, bestOption.y);
     }
 }
 
-void drawImage(SDL_Plotter& p, string filename, int startX, int startY){
+void drawImage(SDL_Plotter &p, string filename, int startX, int startY) {
     string filepath = "images/" + filename;
     ifstream inFile;
     string line;
     int wid, height;
     int currX = startX;
     int currY = startY;
-    int r,g,b;
+    int r, g, b;
     int maxVal;
     inFile.open(filepath);
-    if(!inFile.is_open()){
+    if (!inFile.is_open()) {
         cout << "File reading error" << filename;
         return;
     }
     getline(inFile, line);
     inFile >> wid >> height;
     inFile >> maxVal;
-    for(int i = 0; i < height; i++){
-        for(int j = 0; j < wid; j++){
+    for (int i = 0; i < height; i++) {
+        for (int j = 0; j < wid; j++) {
             inFile >> r >> g >> b;
             p.plotPixel(currX, currY, r, g, b);
             currX++;
@@ -442,95 +436,96 @@ void drawImage(SDL_Plotter& p, string filename, int startX, int startY){
     }
 }
 
-void drawMaze(SDL_Plotter& p, Maze m){
+void drawMaze(SDL_Plotter &p, Maze m) {
     int xTracker = 0, yTracker = 0;
-    for(int i = 0; i < m.getHeight(); i++){
-        for (int j = 0; j < m.getWidth(); j++){
-            if(m.getTile(j,i).getTileState() == 1){
+    for (int i = 0; i < m.getHeight(); i++) {
+        for (int j = 0; j < m.getWidth(); j++) {
+            if (m.getTile(j, i).getTileState() == 1) {
                 drawImage(p, "brickWall.ppm",
-                    xTracker, yTracker);
+                          xTracker, yTracker);
             }
-            if(m.getTile(j,i).getTileState() == 2){
+            if (m.getTile(j, i).getTileState() == 2) {
                 drawImage(p, "spike.ppm",
-                    xTracker, yTracker);
+                          xTracker, yTracker);
             }
-            if(m.getTile(j,i).getTileState() == 3){
+            if (m.getTile(j, i).getTileState() == 3) {
                 drawImage(p, "peppermintCandy.ppm",
-                    xTracker, yTracker);
+                          xTracker, yTracker);
             }
-            if(m.getTile(j,i).getTileState() == 4){
+            if (m.getTile(j, i).getTileState() == 4) {
                 drawImage(p, "muddySwamp.ppm",
-                    xTracker, yTracker);
+                          xTracker, yTracker);
             }
-            if(m.getTile(j,i).getTileState() == 5){
+            if (m.getTile(j, i).getTileState() == 5) {
                 drawImage(p, "portalBlue.ppm",
-                    xTracker, yTracker);
+                          xTracker, yTracker);
             }
-            if(m.getTile(j,i).getTileState() == 6){
+            if (m.getTile(j, i).getTileState() == 6) {
                 drawImage(p, "portalBlue.ppm",
-                    xTracker, yTracker);
+                          xTracker, yTracker);
             }
-            if(m.getTile(j,i).getTileState() == 7){
+            if (m.getTile(j, i).getTileState() == 7) {
                 drawImage(p, "portalOrangeBlue.ppm",
-                    xTracker, yTracker);
+                          xTracker, yTracker);
             }
-            if(m.getTile(j,i).getTileState() == 8){
+            if (m.getTile(j, i).getTileState() == 8) {
                 drawImage(p, "portalOrangeBlue.ppm",
-                    xTracker, yTracker);
+                          xTracker, yTracker);
             }
-            if(m.getTile(j,i).getTileState() == 9){
+            if (m.getTile(j, i).getTileState() == 9) {
                 drawImage(p, "hiddenSpike.ppm",
-                    xTracker, yTracker);
+                          xTracker, yTracker);
             }
-            if(m.getTile(j,i).getTileState() == 10){
+            if (m.getTile(j, i).getTileState() == 10) {
                 drawImage(p, "hiddenWall.ppm",
-                    xTracker, yTracker);
+                          xTracker, yTracker);
             }
-            if(m.getTile(j,i).getTileState() == 11){
+            if (m.getTile(j, i).getTileState() == 11) {
                 drawImage(p, "key.ppm",
-                    xTracker, yTracker);
+                          xTracker, yTracker);
             }
-            if(m.getTile(j,i).getTileState() == 12){
+            if (m.getTile(j, i).getTileState() == 12) {
                 drawImage(p, "chocolateDoor.ppm",
-                    xTracker, yTracker);
+                          xTracker, yTracker);
             }
-            if(m.getTile(j,i).getTileState() == 14){
+            if (m.getTile(j, i).getTileState() == 14) {
                 drawImage(p, "endTile.ppm",
-                    xTracker, yTracker);
+                          xTracker, yTracker);
             }
-            if(m.getTile(j,i).getTileState() == 15){
+            if (m.getTile(j, i).getTileState() == 15) {
                 drawImage(p, "coin.ppm",
-                    xTracker, yTracker);
+                          xTracker, yTracker);
             }
-        xTracker+=30;
+            xTracker += 30;
         }
-        yTracker+=30;
+        yTracker += 30;
         xTracker = 0;
     }
 }
 
 
-void drawPlayer(SDL_Plotter& p, Player& play ){
+void drawPlayer(SDL_Plotter &p, Player &play) {
     int x = play.getX() * 30;
     int y = play.getY() * 30;
-    drawImage(p, "princessPlum.ppm", x,y);
+    drawImage(p, "princessPlum.ppm", x, y);
 }
-void drawEnemy(SDL_Plotter& p, Enemy& en){
-    int x = en.getX()*30;
-    int y = en.getY()*30;
+
+void drawEnemy(SDL_Plotter &p, Enemy &en) {
+    int x = en.getX() * 30;
+    int y = en.getY() * 30;
     drawImage(p, "kingcandy.ppm", x, y);
 }
 
-void drawHUD(SDL_Plotter& p, int coins, int hp){
+void drawHUD(SDL_Plotter &p, int coins, int hp) {
     int hpX = 20;
     int coinsX = 400;
 
-    for(int i =0; i < hp; i++){
+    for (int i = 0; i < hp; i++) {
         drawImage(p, "heart.ppm", hpX, 760);
-        hpX+=40;
+        hpX += 40;
     }
-    for(int i =0; i < coins; i++){
+    for (int i = 0; i < coins; i++) {
         drawImage(p, "coin.ppm", coinsX, 760);
-        coinsX+=50;
+        coinsX += 50;
     }
 }
