@@ -9,12 +9,13 @@ Date Last Modified: 12/06/2026
 */
 
 #include "Tile.h"
+#include "Maze.h"
 #include <fstream>
 #include <string>
-#include "Maze.h"
-using namespace std;
+
 #include <iostream>
 
+using namespace std;
 void Maze::setTile(Tile tile, int x, int y) {
     mazeMat[x][y] = tile;
 }

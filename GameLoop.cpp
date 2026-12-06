@@ -64,7 +64,7 @@ void drawHUD(SDL_Plotter &p, int coins, int hp);
 
 int main(int argc, char **argv) {
     bool onTitleScreen = true;
-    int level = 3;
+    int level = 1;
     Maze maze;
     maze.setMaze(level);
     SDL_Plotter plot(maze.getHeight() * maze.getTileSize() + 50,
