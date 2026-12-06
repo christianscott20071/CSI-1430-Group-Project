@@ -27,7 +27,6 @@ add_executable(CSI_1430_Group_Project
         Maze.cpp
         Maze.h
         maze1.txt
-        test.cpp
         Tile.cpp
         Tile.h
         GameLoop.cpp

@@ -62,7 +62,7 @@ void updateEnemy(Enemy& enemy, Player player, Maze maze){
         options.push_back({enemy.getX()-1, enemy.getY()});
     }
 
-    if(options.empty()){
+    if(options.empty()) {
 
             if((enemy.getY()-1 >=0 && enemy.getY() < maze.getHeight())
         && maze.getTile(enemy.getX(), enemy.getY()-1).getTileState()!=Tile::WALL){
@@ -85,6 +85,7 @@ void updateEnemy(Enemy& enemy, Player player, Maze maze){
         }
     }
 
+    if (options.empty()) return;
 
     if(rand() %100 < 15){
         bestOption = options[rand() %options.size()];
@@ -97,8 +98,8 @@ void updateEnemy(Enemy& enemy, Player player, Maze maze){
             distance = abs((options[i].x - player.getX())) +
                 abs(options[i].y-player.getY());
         }
-    }
-    }
+        }
+        }
     }
 
     if(bestOption.x > enemy.getX()) enemy.setDirection('e');
@@ -109,6 +110,10 @@ void updateEnemy(Enemy& enemy, Player player, Maze maze){
 
     enemy.updatePosition(bestOption.x, bestOption.y);
 }
+
+
+
+
 
 
 void drawImage(SDL_Plotter& p, string filename, int startX, int startY){
@@ -241,7 +246,6 @@ int main (int argc, char ** argv) {
         maze.getWidth() * maze.getTileSize(), true);
     Player player(maze.playerStartX(), maze.playerStartY());
     Enemy enemy(maze.playerStartX(), maze.playerStartY());
-    bool isSpike = false;
     bool level_complete = false;
     char key;
     int newX = 0;
@@ -253,36 +257,15 @@ int main (int argc, char ** argv) {
     bool hiddenTile = false;
     bool changeTile = false;
     bool skip = false;
-    bool hasKey = false;
     int moveEnemy = 0;
     int numCoins = 0;
     const int totalCoins = 6;
     int health = 3;
     int dy;
     int dx;
-    int safeFrames = 10;
+    int safeFrames = 20;
     bool hardMode = false;
     char mode;
-
-        drawImage(plot, "candyTitleS.PPM",
-            0,0);
-        plot.update();
-
-        while(!plot.getQuit() && onTitleScreen){
-            if(plot.kbhit()) {
-                mode = plot.getKey();
-                if (mode == 'H' || mode == 'h') {
-                    hardMode = true;
-                    health = 1;
-                    onTitleScreen = false;
-                }
-                else if (mode == 'E' || mode == 'e') {
-                    hardMode = false;
-                    onTitleScreen = false;
-                }
-            }
-            plot.Sleep(30);
-        }
 
     plot.initSound("sounds/Coin.wav");
     plot.initSound("sounds/hidden.wav");
@@ -299,6 +282,25 @@ int main (int argc, char ** argv) {
     plot.initSound("sounds/win.wav");
     plot.initSound("sounds/lose.wav");
 
+    drawImage(plot, "candyTitleS.PPM",
+            0,0);
+    plot.update();
+
+    while(!plot.getQuit() && onTitleScreen){
+        if(plot.kbhit()) {
+            mode = plot.getKey();
+            if (mode == 'H' || mode == 'h') {
+                hardMode = true;
+                health = 1;
+                onTitleScreen = false;
+            }
+            else if (mode == 'E' || mode == 'e') {
+                hardMode = false;
+                onTitleScreen = false;
+            }
+        }
+            plot.Sleep(30);
+    }
 
 
     while (!plot.getQuit()) {
@@ -331,7 +333,6 @@ int main (int argc, char ** argv) {
 
             newY += dy;
             newX += dx;
-            isSpike = false;
             isHiddenSpike = false;
             level_complete = false;
 
@@ -339,11 +340,14 @@ int main (int argc, char ** argv) {
                 switch (maze.getTile(newX, newY).getTileState()) {
                     case 0:
                         plot.playSound("sounds/Step.wav");
+                        break;
                     case 1:
                         break;
                     case 2:
                         plot.playSound("sounds/lava.wav");
-                        isSpike = true;
+                        newX = maze.playerStartX();
+                        newY = maze.playerStartY();
+                        health--;
                         break;
 
                     case 3:
@@ -403,7 +407,6 @@ int main (int argc, char ** argv) {
                         break;
 
                     case 11:
-                        hasKey = true;
                         maze.setTile(Tile(Tile::PATH), newX, newY);
                         maze.setTile(Tile(Tile::PATH), maze.getDoorX(),
                             maze.getDoorY());
@@ -422,82 +425,77 @@ int main (int argc, char ** argv) {
                         break;
                 }
 
-                        if (isSpike) {
-                            player.startOver();
-                            health--;
-                        }
-                        else {
-                            player.updatePosition(newX, newY);
-                        }
+                player.updatePosition(newX, newY);
 
-                        if (changeTile && (changeX != player.getX()
-                            || changeY != player.getY())) {
-                            if (changeToSpike) {
-                                maze.setTile(Tile(Tile::LAVA),
-                                    changeX, changeY);
+                if (changeTile && (changeX != player.getX()
+                || changeY != player.getY())) {
+                    if (changeToSpike) {
+                        maze.setTile(Tile(Tile::LAVA),
+                        changeX, changeY);
                             }
-                            else if (!changeToSpike) {
-                                maze.setTile(Tile(Tile::WALL),
-                                    changeX, changeY);
-                            }
-                            changeTile = false;
-                            changeToSpike = false;
-                        }
 
-                        if (hiddenTile == true) {
-                            changeX = player.getX();
-                            changeY = player.getY();
-                            changeTile = true;
-                            if (isHiddenSpike) changeToSpike = true;
-                            else changeToSpike = false;
-                        }
-                        hiddenTile = false;
-                        isHiddenSpike = false;
+                    else if (!changeToSpike) {
+                        maze.setTile(Tile(Tile::WALL),
+                        changeX, changeY);
+                    }
+                    changeTile = false;
+                    changeToSpike = false;
+                }
 
+                if (hiddenTile == true) {
+                    changeX = player.getX();
+                    changeY = player.getY();
+                    changeTile = true;
+                    if (isHiddenSpike) changeToSpike = true;
+                    else changeToSpike = false;
+                }
+                hiddenTile = false;
+                isHiddenSpike = false;
 
-                        if (level_complete) {
-                            if (!hardMode) {
-                                health = 3;
-                            }
-                            safeFrames = 5;
-                            level++;
-                            changeTile = false;
-                            skip = false;
-                            enemy.updatePosition(1,1);
-                            if (level > 3) {
-                                cout << "Coins collcted" << numCoins << " of " << totalCoins << endl;
-                                plot.clear();
-                                if (numCoins == totalCoins) {
+                if (level_complete) {
+                    if (!hardMode) {
+                        health = 3;
+                    }
+                    safeFrames = 5;
+                    level++;
+                    changeTile = false;
+                    skip = false;
+                    enemy.updatePosition(1,1);
 
+                    if (level > 3) {
+                        plot.clear();
+                        if (numCoins == totalCoins) {
                                     drawImage(plot,
                                     "YouWinPerfect.ppm"
                                     , 0,0);
-                                }
-                                else {
-                                    drawImage(plot,
-                                    "YouWin.ppm"
-                                    , 0,0);
-                                }
-                                plot.playSound("sounds/win.wav");
-                                plot.update();
-                                plot.Sleep(5000);
-                                plot.setQuit(true);
-                            }
-
-                            else {
-                                maze.setMaze(level);
-                                player.updateStart(maze.playerStartX(),
-                                    maze.playerStartY());
-                                player.updatePosition(maze.playerStartX(),
-                                    maze.playerStartY());
-                            }
                         }
+                        else {
+                            drawImage(plot,
+                            "YouWin.ppm"
+                            , 0,0);
+                        }
+                        plot.playSound("sounds/win.wav");
+                        plot.update();
+                        plot.setQuit(true);
+                        plot.Sleep(3000);
 
-            }
-            else if (dx != 0 || dy != 0) {
-                    plot.playSound("sounds/wall.wav");
+                    }
+
+                    else {
+                        maze.setMaze(level);
+                        player.updateStart(maze.playerStartX(),
+                        maze.playerStartY());
+                        player.updatePosition(maze.playerStartX(),
+                        maze.playerStartY());
+                    }
                 }
             }
+
+            else if (dx != 0 || dy != 0) {
+                    plot.playSound("sounds/wall.wav");
+            }
+
+        }
 
 
 
@@ -519,7 +517,7 @@ int main (int argc, char ** argv) {
             plot.playSound("sounds/hitHurt.wav");
             health--;
             player.startOver();
-            safeFrames = 10;
+            safeFrames = 20;
         }
         if(health <= 0){
             plot.clear();
@@ -527,7 +525,7 @@ int main (int argc, char ** argv) {
                 0,0);
             plot.playSound("sounds/lose.wav");
             plot.update();
-            plot.Sleep(5000);
+            plot.Sleep(3000);
             plot.setQuit(true);
         }
         plot.update();
