@@ -20,3 +20,10 @@ Ensure that you have SDL Plotter dependencies **SDL2** and **SDL Mixer** install
 - Peppermint speeds you up
 - Mud slows you down
 
+### Controls:
+
+- WASD or Arrow Keys to move
+- E to select Easy Mode
+- H to Select Hard Mode
+
+
