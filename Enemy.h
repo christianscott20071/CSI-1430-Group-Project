@@ -8,7 +8,6 @@ Date Created: 10/15/2026
 Date Last Modified: 12/06/2026
 */
 
-
 #ifndef Enemy_h
 #define Enemy_h
 #include "Entity.h"
@@ -19,7 +18,15 @@ private:
 public:
     Enemy();
     Enemy(int, int);
+    //Description: This function sets the direction
+    //Return: none
+    //Precondition: a char exists
+    //Postcondition: the direction is set
     void setDirection(char);
+    //Description: This function gets the direction
+    //Return: char
+    //Precondition: none
+    //Postcondition: the direction is returned
     char getDirection();
 };
 

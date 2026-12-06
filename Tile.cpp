@@ -8,15 +8,12 @@ Date Created: 10/15/2026
 Date Last Modified: 12/06/2026
 */
 
-
 #include "Tile.h"
-
 
     Tile::Tile(){}
     Tile::Tile(TileType type){
         this->type = type;
     }
-
     int Tile::getTileState(){
         int state = 0;
         if(type == WALL) state = 1;
@@ -45,4 +42,3 @@ Date Last Modified: 12/06/2026
             return false;
         }
     }
-

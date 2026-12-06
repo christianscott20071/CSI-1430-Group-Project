@@ -8,7 +8,6 @@ Date Created: 10/15/2026
 Date Last Modified: 12/06/2026
 */
 
-
 #include "Player.h"
     Player::Player(){
 
@@ -18,14 +17,8 @@ Date Last Modified: 12/06/2026
         yPos = y;
 
     }
-    int Player::getHealth(){
-        return health;
-    }
-    void Player::damagePlayer(int dmg){
-        health -= dmg;
-    }
+
     void Player::startOver(){
         xPos = 1;
         yPos = 1;
     }
-    

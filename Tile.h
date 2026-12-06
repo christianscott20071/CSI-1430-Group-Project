@@ -13,7 +13,6 @@ Date Last Modified: 12/06/2026
 #define Tile_h
 
 class Tile{
-    
     public:
     enum TileType{
         PATH,
@@ -35,8 +34,18 @@ class Tile{
     };
     Tile();
     Tile(TileType);
+    //Description: This function returns the tile state
+    //Return: int
+    //Precondition: none
+    //Postcondition: the tile state is returned
     int getTileState();
+    //Description: This function returns a bool
+    //based on the presence of a wall
+    //Return: bool
+    //Precondition: none
+    //Postcondition: the bool is returned
     bool getIsWall();
+
     private:
     TileType type;
 };

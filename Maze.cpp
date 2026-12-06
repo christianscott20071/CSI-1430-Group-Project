@@ -8,9 +8,6 @@ Date Created: 10/15/2026
 Date Last Modified: 12/06/2026
 */
 
-
-
-
 #include "Tile.h"
 #include <fstream>
 #include <string>
@@ -61,7 +58,6 @@ using namespace std;
         }
 
         ifstream inFile(filename);
-        inFile.clear();
 
         if (inFile.is_open()) {
             while(getline(inFile, line)) {
@@ -81,11 +77,11 @@ using namespace std;
                     if(numTile == '8') mazeMat[width][height] = Tile(Tile::TELEPORT_4), tele4X = width, tele4Y = height;
                     if(numTile == '!') mazeMat[width][height] = Tile(Tile::HIDDEN_LAVA);
                     if(numTile == '?') mazeMat[width][height] = Tile(Tile::HIDDEN_WALL);
-                    if(numTile == 'K') mazeMat[width][height] = Tile(Tile::KEY), keyX = width, keyY = height;
+                    if(numTile == 'K') mazeMat[width][height] = Tile(Tile::KEY);
                     if(numTile == 'D') mazeMat[width][height] = Tile(Tile::DOOR), doorX = width, doorY = height;
                     if(numTile == '@') mazeMat[width][height] = Tile(Tile::START), startX = width, startY = height;
                     if(numTile == '*') mazeMat[width][height] = Tile(Tile::FINISH), endX = width, endY = height;
-                    if(numTile == 'C') mazeMat[width][height] = Tile(Tile::COIN), tokenX = width, tokenY = height;
+                    if(numTile == 'C') mazeMat[width][height] = Tile(Tile::COIN);
 
                     width++;
                 }
@@ -113,15 +109,5 @@ int Maze::getTele3Y() {return tele3Y;}
 int Maze::getTele4X() {return tele4X;}
 int Maze::getTele4Y() {return tele4Y;}
 
-int Maze::getKeyX() {return keyX;}
-int Maze::getKeyY() {return keyY;}
 int Maze::getDoorX() {return doorX;}
 int Maze::getDoorY() {return doorY;}
-
-void Maze::toLava(int x, int y) {
-        mazeMat[x][y] = Tile(Tile::LAVA);
-}
-void Maze::toWall(int x, int y) {
-        mazeMat[x][y] = Tile(Tile::WALL);
-    }
-

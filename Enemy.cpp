@@ -8,10 +8,8 @@ Date Created: 10/15/2026
 Date Last Modified: 12/06/2026
 */
 
-
-
 #include "Enemy.h"
-    char direction;
+
     Enemy::Enemy() : Entity(0, 0) {}
 
     Enemy::Enemy(int x, int y){
@@ -26,5 +24,3 @@ Date Last Modified: 12/06/2026
     char Enemy::getDirection(){
         return direction;
     }
-
-

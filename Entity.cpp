@@ -8,7 +8,6 @@ Date Created: 10/15/2026
 Date Last Modified: 12/06/2026
 */
 
-
 #include "Entity.h"
 
     Entity::Entity(){
@@ -40,9 +39,3 @@ Date Last Modified: 12/06/2026
         xPos = startX;
         yPos = startY;
     }
-
-
-
-
-
-

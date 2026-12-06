@@ -8,17 +8,16 @@ Date Created: 10/15/2026
 Date Last Modified: 12/06/2026
 */
 
-
 # pragma once
 #include "Entity.h"
 class Player : public Entity{
-    private:
-    int health;
-
     public:
     Player();
     Player(int, int);
-    int getHealth();
-    void damagePlayer(int);
+    //Description: This function resets x and y
+    //to the start position
+    //Return: none
+    //Precondition: none
+    //Postcondition: x and y are reset
     void startOver();
 };
