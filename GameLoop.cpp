@@ -64,7 +64,7 @@ void drawHUD(SDL_Plotter &p, int coins, int hp);
 
 int main(int argc, char **argv) {
     bool onTitleScreen = true;
-    int level = 1;
+    int level = 3;
     Maze maze;
     maze.setMaze(level);
     SDL_Plotter plot(maze.getHeight() * maze.getTileSize() + 50,
@@ -92,7 +92,7 @@ int main(int argc, char **argv) {
     bool hardMode = false;
     char mode;
 
-    plot.initSound("sounds/Coin.wav");
+    plot.initSound("sounds/coin.wav");
     plot.initSound("sounds/hidden.wav");
     plot.initSound("sounds/hitHurt.wav");
     plot.initSound("sounds/key.wav");
@@ -102,12 +102,12 @@ int main(int argc, char **argv) {
     plot.initSound("sounds/mud.wav");
     plot.initSound("sounds/speed.wav");
     plot.initSound("sounds/tele.wav");
-    plot.initSound("sounds/Step.wav");
+    plot.initSound("sounds/step.wav");
     plot.initSound("sounds/wall.wav");
     plot.initSound("sounds/win.wav");
     plot.initSound("sounds/lose.wav");
 
-    drawImage(plot, "candyTitleS.PPM",
+    drawImage(plot, "candyTitleS.ppm",
               0, 0);
     plot.update();
 
@@ -162,7 +162,7 @@ int main(int argc, char **argv) {
             if (!maze.getTile(newX, newY).getIsWall()) {
                 switch (maze.getTile(newX, newY).getTileState()) {
                     case 0:
-                        plot.playSound("sounds/Step.wav");
+                        plot.playSound("sounds/step.wav");
                         break;
                     case 2:
                         plot.playSound("sounds/lava.wav");
@@ -231,7 +231,7 @@ int main(int argc, char **argv) {
                         level_complete = true;
                         break;
                     case 15:
-                        plot.playSound("sounds/Coin.wav");
+                        plot.playSound("sounds/coin.wav");
                         numCoins++;
                         maze.setTile(Tile(Tile::PATH), newX, newY);
                         break;
@@ -276,11 +276,11 @@ int main(int argc, char **argv) {
                         plot.clear();
                         if (numCoins == totalCoins) {
                             drawImage(plot,
-                                      "YouWinPerfect.ppm"
+                                      "youWinPerfect.ppm"
                                       , 0, 0);
                         } else {
                             drawImage(plot,
-                                      "YouWin.ppm"
+                                      "youWin.ppm"
                                       , 0, 0);
                         }
                         plot.playSound("sounds/win.wav");
@@ -317,7 +317,7 @@ int main(int argc, char **argv) {
         }
         if (health <= 0) {
             plot.clear();
-            drawImage(plot, "YouLose.ppm",
+            drawImage(plot, "youLose.ppm",
                       0, 0);
             plot.playSound("sounds/lose.wav");
             plot.update();
@@ -465,11 +465,11 @@ void drawMaze(SDL_Plotter &p, Maze m) {
                           xTracker, yTracker);
             }
             if (m.getTile(j, i).getTileState() == 7) {
-                drawImage(p, "portalOrangeBlue.ppm",
+                drawImage(p, "portalOrange.ppm",
                           xTracker, yTracker);
             }
             if (m.getTile(j, i).getTileState() == 8) {
-                drawImage(p, "portalOrangeBlue.ppm",
+                drawImage(p, "portalOrange.ppm",
                           xTracker, yTracker);
             }
             if (m.getTile(j, i).getTileState() == 9) {
