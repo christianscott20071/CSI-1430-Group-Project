@@ -19,11 +19,13 @@ Ensure that you have SDL Plotter dependencies **SDL2** and **SDL Mixer** install
 - Losing a life will make you restart at the starting square
 - Peppermint speeds you up
 - Mud slows you down
+- Sound on for audio effects
 
 ### Controls:
 
 - WASD or Arrow Keys to move
 - E to select Easy Mode
-- H to Select Hard Mode
+- H to select Hard Mode
+
 
 
